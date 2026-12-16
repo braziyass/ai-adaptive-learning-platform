@@ -28,3 +28,7 @@ frontend/.vite/
 # --- Editor / OS ---
 .vscode/
 .DS_Store
+
+# Root-level runtime storage and git tooling leftovers
+app/storage/
+.git-rewrite/
