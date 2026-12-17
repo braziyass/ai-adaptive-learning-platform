@@ -7,6 +7,18 @@ Projet du module *Intelligence Artificielle Générative Textuelle*, EMSI, 5ᵉ 
 **Démo en ligne :** https://ai-learning-labrazi.onrender.com  
 _Hébergement gratuit : le premier chargement peut prendre environ une minute le temps que le serveur se réveille._
 
+### Comptes de démonstration
+
+Essayez l'application sur **https://ai-learning-labrazi.onrender.com** avec l'un de ces comptes publics :
+
+| Rôle | E-mail | Mot de passe |
+|---|---|---|
+| Administrateur | `admin@gmail.com` | `password` |
+| Enseignant | `teacher@gmail.com` | `password` |
+| Étudiant | `student@gmail.com` | `password` |
+
+Ils sont créés automatiquement au démarrage de l'API (`backend/scripts/create_admin.py`, désactivable avec `SEED_DEMO_ACCOUNTS=false`) et sont aussi affichés sur la page de connexion.
+
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/braziyass/ai-adaptive-learning-platform-v2)
 
 ![Page d'accueil](docs/screenshots/01-accueil.jpg)
@@ -59,7 +71,7 @@ python3.11 -m venv .venv && source .venv/bin/activate
 pip install -e .
 cp .env.example .env                       # renseigner GROQ_API_KEY et JWT_SECRET_KEY
 alembic upgrade head
-python scripts/create_admin.py             # admin@example.com / adminpass123 (modifiable via ADMIN_EMAIL / ADMIN_PASSWORD)
+python scripts/create_admin.py             # admin@example.com / adminpass123 (ADMIN_EMAIL / ADMIN_PASSWORD) + les comptes de démonstration
 uvicorn app.main:app --reload
 
 cd ../frontend
