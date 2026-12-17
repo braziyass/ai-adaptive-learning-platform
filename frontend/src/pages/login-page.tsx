@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { ArrowRight, LockKeyhole, Sparkles } from "lucide-react";
+import { ArrowRight, KeyRound, LockKeyhole, Sparkles } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,13 +10,20 @@ import { Label } from "@/components/ui/label";
 import { createSessionFromTokens, getAuthSession, getDashboardPath } from "@/lib/auth";
 import { useLoginMutation } from "@/lib/query-hooks";
 
+const DEMO_PASSWORD = "password";
+const DEMO_ACCOUNTS = [
+  { role: "Administrateur", email: "admin@gmail.com" },
+  { role: "Enseignant", email: "teacher@gmail.com" },
+  { role: "Étudiant", email: "student@gmail.com" },
+];
+
 export function LoginPage() {
   const session = getAuthSession();
   const navigate = useNavigate();
   const location = useLocation();
   const login = useLoginMutation();
-  const [email, setEmail] = useState("admin@example.com");
-  const [password, setPassword] = useState("adminpass123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   useEffect(() => {
     if (session) {
@@ -95,6 +102,32 @@ export function LoginPage() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </form>
+
+            <div className="mt-6 rounded-2xl border border-sky-200 bg-sky-50/80 p-4">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
+                <KeyRound className="h-4 w-4 text-sky-700" />
+                Comptes de démonstration
+              </div>
+              <p className="mt-1 text-xs text-slate-600">
+                Mot de passe pour les trois comptes : <code className="rounded bg-white px-1.5 py-0.5 font-mono text-slate-900">{DEMO_PASSWORD}</code>. Cliquez sur un compte pour remplir le formulaire.
+              </p>
+              <div className="mt-3 grid gap-2">
+                {DEMO_ACCOUNTS.map((account) => (
+                  <button
+                    key={account.email}
+                    type="button"
+                    onClick={() => {
+                      setEmail(account.email);
+                      setPassword(DEMO_PASSWORD);
+                    }}
+                    className="flex items-center justify-between rounded-xl border border-slate-200 bg-white px-3 py-2 text-left text-sm transition hover:border-sky-400 hover:bg-sky-50"
+                  >
+                    <span className="font-medium text-slate-900">{account.role}</span>
+                    <span className="font-mono text-xs text-slate-600">{account.email}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </CardContent>
         </Card>
       </div>
