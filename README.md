@@ -4,7 +4,8 @@ Plateforme d'apprentissage adaptatif fondée sur l'**IA générative textuelle**
 
 Projet du module *Intelligence Artificielle Générative Textuelle*, EMSI, 5ᵉ année, filière AISDR (2025 – 2026).
 
-**Démo en ligne :** _à venir, après le déploiement (voir [Déploiement](#déploiement))_
+**Démo en ligne :** https://ai-learning-labrazi.onrender.com  
+_Hébergement gratuit : le premier chargement peut prendre environ une minute le temps que le serveur se réveille._
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/braziyass/ai-adaptive-learning-platform-v2)
 
@@ -72,7 +73,7 @@ Le fichier [`render.yaml`](render.yaml) décrit tout le déploiement sur [Render
 
 1. Cliquez sur le bouton **Deploy to Render** ci-dessus et connectez votre compte GitHub.
 2. Renseignez `GROQ_API_KEY` (clé à créer sur [console.groq.com](https://console.groq.com)), `ADMIN_EMAIL` et `ADMIN_PASSWORD`.
-3. À la fin du déploiement, l'application est disponible à l'adresse du service `ai-learning-labrazi`.
+3. À la fin du déploiement, l'application est disponible à l'adresse du service `ai-learning-labrazi` (ici : https://ai-learning-labrazi.onrender.com, API : https://ai-learning-api-labrazi.onrender.com/docs).
 
 ## Auteurs
 
